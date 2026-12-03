@@ -62,6 +62,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <div className="mt-5 flex flex-wrap gap-3">
         <LinkBtn href={p.github}>GitHub</LinkBtn>
         <LinkBtn href={p.demo}>Live demo</LinkBtn>
+        {p.video && <LinkBtn href={p.video}>Video demo</LinkBtn>}
       </div>
 
       <H cmd="cat problem.md">Problem</H>

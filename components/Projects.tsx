@@ -31,6 +31,7 @@ export function Projects() {
                 </LinkBtn>
                 <LinkBtn href={p.github}>GitHub</LinkBtn>
                 <LinkBtn href={p.demo}>Live demo</LinkBtn>
+                {p.video && <LinkBtn href={p.video}>Video demo</LinkBtn>}
               </div>
             </article>
           </StaggerItem>

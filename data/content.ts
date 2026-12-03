@@ -21,7 +21,7 @@ export const site = {
     "Portfolio of Tushar Thakur: Software Engineer (SDE) and AI/ML Engineer. Backend systems, APIs, RAG pipelines, MCP servers and research on AI and Clinical ML.",
   intro: [
     "I build backend services, APIs and retrieval-augmented (RAG) pipelines in Python and TypeScript.",
-    "Dual Degree in CSE graduate from NIT Hamirpur, with research on AI and Clinical ML (interpretable machine learning for clinical diagnosis, plus long-document summarization).",
+    "B.Tech and M.Tech in CSE from NIT Hamirpur, with research on AI and Clinical ML (interpretable machine learning for clinical diagnosis, plus long-document summarization).",
   ],
   email: "thakurtushar121@gmail.com",
   // Put your resume PDF at /public/Tushar_Thakur_Resume.pdf (see README).
@@ -38,8 +38,8 @@ export const site = {
 // ---------------------------------------------------------------------- ABOUT
 export const about = {
   paragraphs: [
-    "I graduated with a Dual Degree in Computer Science and Engineering from NIT Hamirpur (Dec 2021 – Jun 2026) and like the part of software that sits behind the screen: data models, APIs, retrieval, and making systems behave well when real data gets messy.",
-    "My projects sit where backend engineering meets AI: a platform that tracks GitHub repository momentum and exposes it to AI agents over MCP, and a RAG engine that answers questions from PDF documents. My research focuses on AI and Clinical ML—interpretable machine learning for clinical diagnosis, plus long-document summarization.",
+    "I earned my B.Tech and M.Tech in Computer Science and Engineering from NIT Hamirpur and like the part of software that sits behind the screen: data models, APIs, retrieval, and making systems behave well when real data gets messy.",
+    "My projects sit where backend engineering meets AI. I've built a GitHub repository intelligence platform with MCP, a tool for modernizing JavaScript code with human approval and test verification, and a RAG engine that answers questions from PDFs. My research focuses on AI and Clinical ML—interpretable machine learning for clinical diagnosis, plus long-document summarization.",
   ],
   interests: [
     "Backend systems and APIs (REST, GraphQL)",
@@ -50,9 +50,14 @@ export const about = {
     "Open to full-time Software Engineer (SDE) and AI/ML Engineer roles, building backend systems, APIs and AI-powered products.",
   education: [
     {
-      degree: "Dual Degree, Computer Science and Engineering",
+      degree: "B.Tech in Computer Science and Engineering",
       school: "National Institute of Technology, Hamirpur",
-      period: "Dec 2021 – Jun 2026",
+      period: "Dec 2021 – Jun 2025",
+    },
+    {
+      degree: "M.Tech in Computer Science and Engineering",
+      school: "National Institute of Technology, Hamirpur",
+      period: "Jul 2025 – Jun 2026",
     },
   ],
 };
@@ -68,6 +73,7 @@ export type Project = {
   tags: string[];
   github: string;
   demo: string;
+  video?: string;
   highlights: string[];
   caseStudy: {
     reviewed: boolean; // set true once you've edited the drafted sections
@@ -91,6 +97,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "GraphQL", "REST", "Prisma", "PostgreSQL", "MCP", "Ollama"],
     github: "https://github.com/Tushar-Thakur01/repo-radar",
     demo: "https://repo-radar-alpha.vercel.app/",
+    video: "https://www.loom.com/share/cc9898d298904326836b11897dab4235",
     highlights: [
       "Weighted trending algorithm combining star growth, push recency and popularity into a normalized score",
       "Discovery engine with API rate-limit tracking, repository deduplication and periodic metric snapshots",
@@ -187,6 +194,88 @@ export const projects: Project[] = [
         "Add automated tests around the scoring function and the rate-limit tracker.",
         "Add monitoring and alerting for the snapshot jobs.",
         "Evaluate the assistant's answers against the stored data.",
+      ],
+    },
+  },
+  {
+    slug: "modernize-ai",
+    name: "ModernizeAI",
+    kind: "AI-Powered Code Modernization",
+    summary:
+      "Analyzes JavaScript repositories for deprecated APIs and dependency cycles, proposes scoped changes for review, and verifies approved changes in Docker.",
+    tags: ["Next.js", "FastAPI", "Tree-sitter", "NetworkX", "Docker", "SQLite", "Ollama", "Gemini"],
+    github: "https://github.com/Tushar-Thakur01/modernize-ai",
+    demo: "https://modernize-ai-showcase.onrender.com/",
+    video: "https://www.loom.com/share/9f6e0a3fd2154ddca5e98b0f5e4cae70",
+    highlights: [
+      "Tree-sitter and NetworkX analysis for deprecated APIs, dependency cycles and transitive change impact",
+      "Interactive dependency graph and source review with React Flow and Monaco Editor",
+      "Scoped modernization plans using Ollama and Gemini, with explicit approval, isolated Git snapshots and rollback",
+      "Restricted Docker verification with baseline and post-change tests, SSE progress and exportable Git patches",
+      "Resolved a deprecated API finding in the Commerce API demo with all 4 tests passing before and after the change",
+    ],
+    caseStudy: {
+      reviewed: false,
+      problem:
+        "Updating a deprecated API in a JavaScript repository can affect code several dependencies away. ModernizeAI maps those dependencies, lets a reviewer approve a scoped change, and compares test results before and after applying it.",
+      architectureCaption:
+        "Analyze the repository, review a scoped plan, apply the approved change in isolation, and verify it before exporting a patch.",
+      architecture: [
+        {
+          label: "Analyze",
+          nodes: [
+            { name: "Tree-sitter", note: "JavaScript parsing" },
+            { name: "NetworkX", note: "dependency cycles and change impact" },
+          ],
+        },
+        {
+          label: "Review",
+          nodes: [
+            { name: "Ollama and Gemini", note: "scoped modernization plans" },
+            { name: "React Flow and Monaco Editor", note: "dependency graph, source and proposed changes" },
+          ],
+        },
+        {
+          label: "Apply",
+          nodes: [{ name: "Git snapshots", note: "explicit approval, isolated changes and rollback" }],
+        },
+        {
+          label: "Verify",
+          nodes: [
+            { name: "Restricted Docker runs", note: "baseline and post-change tests with SSE progress" },
+            { name: "Git patch", note: "exportable changes" },
+          ],
+        },
+      ],
+      decisions: [
+        {
+          title: "Dependency analysis before planning",
+          body: "Tree-sitter and NetworkX let a reviewer trace dependencies and see which parts of the repository a proposed change could affect.",
+          tradeoff: "The impact analysis depends on which dependencies the parser can resolve.",
+        },
+        {
+          title: "Explicit approval and isolated Git snapshots",
+          body: "Reviewers approve scoped plans before the changes are applied, and snapshots make rollback possible.",
+          tradeoff: "Each plan requires a review step before it can be applied.",
+        },
+        {
+          title: "Baseline and post-change verification",
+          body: "Restricted Docker runs compare test results before and after the change. All 4 tests passed in both runs when the Commerce API demo was updated.",
+          tradeoff: "Running the suite twice takes more time and the comparison depends on test coverage.",
+        },
+      ],
+      stack: [
+        { group: "App", items: ["Next.js", "FastAPI", "SQLite"] },
+        { group: "Analysis and review", items: ["Tree-sitter", "NetworkX", "React Flow", "Monaco Editor"] },
+        { group: "AI", items: ["Ollama", "Google Gemini API"] },
+        { group: "Verification", items: ["Docker", "Git", "SSE"] },
+      ],
+      learned: [
+        "A dependency graph helps reviewers see how a local code change can affect other files.",
+        "Baseline test results give reviewers a reference for evaluating the same tests after a change.",
+      ],
+      improve: [
+        "Evaluate change-impact analysis and verification on more JavaScript repositories.",
       ],
     },
   },
@@ -341,6 +430,7 @@ export const skills = [
     items: [
       "Node.js",
       "Express.js",
+      "FastAPI",
       "REST APIs",
       "GraphQL",
       "WebSockets",
@@ -349,13 +439,14 @@ export const skills = [
       "MongoDB",
       "MySQL",
       "PostgreSQL",
+      "SQLite",
       "Prisma",
     ],
   },
-  { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Streamlit"] },
+  { group: "Frontend", items: ["React.js", "Next.js", "Tailwind CSS", "Streamlit", "React Flow", "Monaco Editor"] },
   {
     group: "AI/ML",
-    items: ["RAG", "LangChain", "Vector Databases", "FAISS", "Google Gemini API", "Ollama", "MCP"],
+    items: ["RAG", "LangChain", "Vector Databases", "FAISS", "Google Gemini API", "Ollama", "MCP", "Agentic Workflows"],
   },
   {
     group: "Core CS",
@@ -368,7 +459,7 @@ export const skills = [
       "System Design",
     ],
   },
-  { group: "Tools", items: ["Git", "GitHub"] },
+  { group: "Tools", items: ["Git", "GitHub", "Docker", "Tree-sitter", "NetworkX"] },
 ];
 
 // ---------------------------------------------------------------- CODING PROFILE
